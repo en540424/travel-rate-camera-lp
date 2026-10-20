@@ -50,7 +50,7 @@ export function SectionHeading({
     coral: "bg-coral",
   }[tone];
   const titleColor = isDark ? "text-white" : "text-text";
-  const leadColor = isDark ? "text-ink-bright" : "text-body-strong";
+  const leadColor = isDark ? "text-ink-bright" : "font-medium text-body-strong";
 
   const eyebrowEl = eyebrow && (
     <span

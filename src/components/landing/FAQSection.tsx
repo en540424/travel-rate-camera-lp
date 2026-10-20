@@ -92,12 +92,12 @@ export default function FAQSection() {
                   ＋
                 </span>
               </summary>
-              <p className="mt-4 text-[16px] leading-[2] text-body-strong lg:mt-1.5 lg:pb-1 lg:text-[15.5px] lg:leading-[1.7]">{faq.a}</p>
+              <p className="mt-4 text-[16px] leading-[2] font-medium text-body-strong lg:mt-1.5 lg:pb-1 lg:text-[15.5px] lg:leading-[1.7]">{faq.a}</p>
             </details>
           ))}
         </div>
 
-        <p className="mt-[clamp(32px,4vw,44px)] text-center text-[16px] leading-[1.9] text-body-strong lg:mt-3.5 lg:text-[15.5px]">
+        <p className="mt-[clamp(32px,4vw,44px)] text-center text-[16px] leading-[1.9] font-medium text-body-strong lg:mt-3.5 lg:text-[15.5px]">
           ほかに知りたいことがあれば、
           <a
             href={LINKS.contact}

@@ -51,7 +51,7 @@ export default function PricingSection() {
             <p className="mt-[18px] text-[clamp(48px,6vw,66px)] font-extrabold leading-none tracking-[-0.04em] text-text tabular lg:mt-2 lg:text-[36px]">
               ¥0
             </p>
-            <p className="mt-5 text-[16.5px] leading-[1.9] text-body-strong lg:mt-2 lg:text-[15.5px] lg:leading-[1.65]">
+            <p className="mt-5 text-[16.5px] leading-[1.9] font-medium text-body-strong lg:mt-2 lg:text-[15.5px] lg:leading-[1.65]">
               旅行の買い物に必要な機能は、はじめから全部入っています。
             </p>
           </div>
@@ -145,7 +145,7 @@ export default function PricingSection() {
                 "複数の旅行を同時に記録・切り替えたい、終了した旅行を再開したい",
                 "カテゴリー別に絞り込み・分析し、CSVで書き出したい",
               ].map((item) => (
-                <li key={item} className="flex gap-2.5 text-[16px] leading-[1.85] text-body-strong lg:gap-2 lg:text-[15.5px] lg:leading-[1.6]">
+                <li key={item} className="flex gap-2.5 text-[16px] leading-[1.85] font-medium text-body-strong lg:gap-2 lg:text-[15.5px] lg:leading-[1.6]">
                   <span aria-hidden className="mt-0.5 shrink-0 font-extrabold text-brand">
                     ✓
                   </span>
@@ -153,7 +153,7 @@ export default function PricingSection() {
                 </li>
               ))}
             </ul>
-            <p className="mt-6 border-t border-sand-line pt-[18px] text-[14.5px] leading-[1.9] text-muted-strong lg:mt-auto lg:pt-2.5 lg:text-[14px] lg:leading-[1.65]">
+            <p className="mt-6 border-t border-sand-line pt-[18px] text-[15px] leading-[1.9] font-medium text-muted-strong lg:mt-auto lg:pt-2.5 lg:text-[15px] lg:leading-[1.65]">
               上限に達しても、保存済みの記録は消えません。Proを解約した場合も、
               それまでに保存した記録や旅行のデータはそのまま残ります。
               無料版でも、終了した旅行の記録は閲覧・編集・削除できます（旅行の再開はPro）。

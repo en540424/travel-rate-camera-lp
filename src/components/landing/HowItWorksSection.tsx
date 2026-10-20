@@ -85,7 +85,7 @@ export default function HowItWorksSection() {
                 <h3 className="mt-5 text-[clamp(21px,2.1vw,22px)] font-extrabold leading-snug tracking-[-0.025em] text-text lg:mt-3 lg:text-[21px]">
                   {step.title}
                 </h3>
-                <p className="mt-3 text-[16.5px] leading-[1.95] text-body-strong lg:mt-1.5 lg:text-[16px] lg:leading-[1.7]">{step.desc}</p>
+                <p className="mt-3 text-[16.5px] leading-[1.95] font-medium text-body-strong lg:mt-1.5 lg:text-[16px] lg:leading-[1.7]">{step.desc}</p>
               </div>
 
               <div className="panel-phone flex justify-center px-4 py-7 lg:mx-auto lg:w-fit lg:px-6 lg:py-2">

@@ -90,9 +90,9 @@
   --color-coral-soft: #FCEBE4;
   --color-coral-border: #F3D3C7;
 
-  /* LP本文用の濃い本文色（白地 8.6:1）。mock配下は従来どおり --color-body を使う */
-  --color-body-strong: #3D4B48;
-  --color-muted-strong: #63706D;
+  /* LP本文用の濃い本文色（白地 約11:1。Windowsの Yu Gothic は400だと細く薄く見えるため、明るい地の本文は font-medium と併用）。mock配下は従来どおり --color-body を使う */
+  --color-body-strong: #2F3D3A;
+  --color-muted-strong: #4D5A57;
 
   /* 暗面の本文（Hero/Screens/Footer）。ink-sub より一段明るい */
   --color-ink-bright: #C6D5D1;

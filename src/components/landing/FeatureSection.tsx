@@ -77,7 +77,7 @@ export default function FeatureSection() {
             <h3 className="mt-3.5 text-[clamp(24px,2.8vw,28px)] font-extrabold leading-snug tracking-[-0.03em] text-text lg:mt-2 lg:text-[22px]">
               カメラで、値札を日本円に。
             </h3>
-            <p className="mt-3.5 max-w-[620px] text-[16.5px] leading-[1.95] text-body-strong lg:mt-2 lg:max-w-none lg:text-[16px] lg:leading-[1.7]">
+            <p className="mt-3.5 max-w-[620px] text-[16.5px] leading-[1.95] font-medium text-body-strong lg:mt-2 lg:max-w-none lg:text-[16px] lg:leading-[1.7]">
               値札の数字を読み取って、日本円の目安をその場で表示します。
               通貨記号の自動判定に頼らず、事前に換算モードを選ぶ方式にしているので、
               読み取りが速く安定します。シャッターを押す前でも、かざすだけで
@@ -139,7 +139,7 @@ export default function FeatureSection() {
               <h3 className="text-[18px] font-extrabold tracking-[-0.01em] text-text lg:text-[17px]">
                 {feature.title}
               </h3>
-              <p className="mt-3 text-[15.5px] leading-[1.9] text-body-strong lg:mt-1 lg:text-[15.5px] lg:leading-[1.6]">{feature.desc}</p>
+              <p className="mt-3 text-[15.5px] leading-[1.9] font-medium text-body-strong lg:mt-1 lg:text-[15.5px] lg:leading-[1.6]">{feature.desc}</p>
             </article>
           ))}
 
@@ -148,7 +148,7 @@ export default function FeatureSection() {
           <article className="grid items-center gap-x-8 gap-y-5 rounded-[22px] border border-sand-border bg-sand p-[clamp(24px,2.8vw,36px)] sm:col-span-2 md:grid-cols-2 lg:col-span-2 lg:grid-cols-1 lg:content-center lg:gap-y-2 lg:rounded-2xl lg:px-5 lg:py-3">
             <div>
               <h3 className="text-[19px] font-extrabold text-text lg:text-[17px]">カテゴリーを選んで保存</h3>
-              <p className="mt-3 text-[16px] leading-[1.9] text-body-strong lg:mt-1 lg:text-[15.5px] lg:leading-[1.6]">
+              <p className="mt-3 text-[16px] leading-[1.9] font-medium text-body-strong lg:mt-1 lg:text-[15.5px] lg:leading-[1.6]">
                 保存するときにカテゴリーを選べます（無料版でも使えます）。
                 カテゴリーでの絞り込みと、カテゴリー別の分析はProです。
               </p>
@@ -166,7 +166,7 @@ export default function FeatureSection() {
           </article>
         </div>
 
-        <p className="mt-[clamp(28px,3vw,40px)] max-w-[760px] text-[15px] leading-[1.9] text-muted-strong lg:mt-3.5 lg:max-w-none lg:text-[14.5px] lg:leading-[1.65]">
+        <p className="mt-[clamp(28px,3vw,40px)] max-w-[760px] text-[15.5px] leading-[1.9] font-medium text-muted-strong lg:mt-3.5 lg:max-w-none lg:text-[15px] lg:leading-[1.65]">
           無料版でも、カメラでの円換算・翻訳・音声入力・読み上げは回数の制限なく使えます。
           保存は1つの旅行につき{FREE_LIMITS.savesPerTrip}件、
           記録中の旅行は{FREE_LIMITS.trips}件までです（終了した旅行の記録は残り、あとから編集もできます）。
