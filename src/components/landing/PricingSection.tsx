@@ -41,7 +41,7 @@ export default function PricingSection() {
               足りなくなったらPro。
             </>
           }
-          lead="カメラでの円換算・翻訳・音声入力・読み上げは、無料版でも回数の制限なく使えます。違うのは、どれだけ残せるかだけです。"
+          lead="カメラでの円換算・翻訳・音声入力・読み上げは、無料版でも回数の制限なく使えます。違うのは、どれだけ残せるかと、いくつの旅行を同時に記録できるかです。"
         />
 
         {/* 価格 */}
@@ -142,7 +142,7 @@ export default function PricingSection() {
             <ul className="mt-5 grid gap-x-[26px] gap-y-3.5 sm:grid-cols-3 lg:mt-2.5 lg:grid-cols-1 lg:gap-y-2">
               {[
                 `1つの旅行で${FREE_LIMITS.savesPerTrip}件を超えて保存したい`,
-                `旅行を${FREE_LIMITS.trips}件より多く、同時に管理したい`,
+                "複数の旅行を同時に記録・切り替えたい、終了した旅行を再開したい",
                 "カテゴリー別に絞り込み・分析し、CSVで書き出したい",
               ].map((item) => (
                 <li key={item} className="flex gap-2.5 text-[16px] leading-[1.85] text-body-strong lg:gap-2 lg:text-[15.5px] lg:leading-[1.6]">
@@ -156,6 +156,7 @@ export default function PricingSection() {
             <p className="mt-6 border-t border-sand-line pt-[18px] text-[14.5px] leading-[1.9] text-muted-strong lg:mt-auto lg:pt-2.5 lg:text-[14px] lg:leading-[1.65]">
               上限に達しても、保存済みの記録は消えません。Proを解約した場合も、
               それまでに保存した記録や旅行のデータはそのまま残ります。
+              無料版でも、終了した旅行の記録は閲覧・編集・削除できます（旅行の再開はPro）。
               価格はApp Storeの表示を正とします。購入・解約はApp Storeの購読管理から行えます。
             </p>
           </div>

@@ -59,7 +59,7 @@ export default function CTASection() {
         )}
 
         <p className="mt-5 text-[14px] font-medium leading-[1.9] text-white/[0.72] lg:mt-3 lg:text-[14.5px]">
-          無料版で、同時に管理できる旅行は{FREE_LIMITS.trips}件、
+          無料版は、記録中の旅行が{FREE_LIMITS.trips}件まで、
           1つの旅行につき{FREE_LIMITS.savesPerTrip}件まで保存できます。
         </p>
       </div>

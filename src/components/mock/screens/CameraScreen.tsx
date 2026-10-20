@@ -9,6 +9,9 @@ import { OCR_SUBJECT, TOTALS, TRIP } from "../demoData";
  *   - 「読み取る」CTAはカメラ枠の**内部**下部中央の pill
  *   - 下部は白カードの3分割（残り / 今日 / 手入力で記録）
  *   - **撮影前に円換算の結果は出ない**（それは OcrResultScreen の状態）
+ *   - 左上の「翻訳・円換算 ON」＝スマートカメラ（2026-10追加・既定ON）のスイッチ
+ *     （アプリ `SmartCameraLayer.tsx` の toggle と同じ位置・文言。右上はズーム）。
+ *     かざした文字の訳・円の目安は認識できたものから枠の下部に出るが、このモックは認識前の状態を描く
  */
 export default function CameraScreen() {
   return (
@@ -60,6 +63,26 @@ export default function CameraScreen() {
             className="scan-line absolute left-[34px] right-[34px] top-[26%] h-[2px] bg-brand-accent shadow-[0_0_10px_rgba(127,216,204,0.9)]"
             style={{ ["--scan-distance" as string]: "150px" }}
           />
+
+          {/* スマートカメラのON/OFF（左上） */}
+          <div className="absolute left-[14px] top-[14px] flex items-center gap-[5px] rounded-[14px] bg-[rgba(0,0,0,0.52)] px-[10px] py-[6px] text-[12px] font-bold leading-none text-white">
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="text-brand-accent"
+              aria-hidden
+            >
+              <path d="M4 5.5h16v10H11l-4.5 3.5V15.5H4z" />
+              <path d="M8.5 10.5h7" />
+            </svg>
+            翻訳・円換算 ON
+          </div>
 
           {/* ズームバッジ */}
           <div className="absolute right-[14px] top-[14px] rounded-[14px] bg-[rgba(16,33,31,0.52)] px-[12px] py-[6px] text-[14px] font-bold leading-none text-white">

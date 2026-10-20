@@ -4,6 +4,11 @@
  * ここの値は本体アプリ（travel-rate-camera-app）の実装を正とする：
  *   - 無料上限      : src/config/limits.ts の FREE_LIMITS（trips: 1 / saves: 10）
  *   - Free/Pro差分  : src/app/pro-features.tsx の ROWS（比較表）／src/app/pro.tsx（訴求文）
+ *                     ／src/app/purchase-confirm.tsx の INCLUDED（Pro 5項目）
+ *   - 旅行の境界    : src/config/limits.ts の canRestoreTrip / canSwitchTrip / isTripReadOnly
+ *                     （Freeは記録中の旅行1件まで。終了した旅行は残り、記録の編集・削除は可・再開と新しい記録は不可）
+ *   - 翻訳          : src/app/(tabs)/translation.tsx（テキスト・音声／写真／カメラ）・SmartCameraLayer（メインカメラ）
+ *                     Apple Translation を使うため **iOS 18以降**（アプリの最低OSは16.4）
  *   - Product ID    : src/config/revenuecat.ts
  *   - 下タブ構成    : src/app/(tabs)/_layout.tsx
  *   - 通貨          : src/constants/currencies.ts
@@ -22,7 +27,7 @@
 
 /** 無料版の上限（アプリの FREE_LIMITS と一致させること） */
 export const FREE_LIMITS = {
-  /** 同時に管理できる旅行の件数（アーカイブすれば新規作成は可） */
+  /** 記録中にできる旅行の件数。終了した旅行は件数に含まず、残って閲覧できる（今の旅行を終了すれば新しい旅行を始められる） */
   trips: 1,
   /** 1つの旅行につき保存できる件数 */
   savesPerTrip: 10,
@@ -45,24 +50,28 @@ export const PRICING = {
 /** 無料版でできること（すべて実装済み） */
 export const FREE_FEATURES: readonly string[] = [
   "カメラで値札を読み取って円換算（OCR）",
+  "スマートカメラ（かざすだけで商品名の翻訳と円の目安）",
   "通貨換算（換算タブ）",
-  "翻訳",
+  "翻訳（テキスト）",
+  "リアルタイム翻訳（カメラにかざした文字の近くに訳を表示）",
+  "写真翻訳（撮影・カメラロールの画像の文章を翻訳）",
   "音声入力（読み上げた言葉を文字に）",
   "読み上げ（翻訳文を音声で再生）",
   "商品写真を記録に添付",
   "買い物カレンダー",
-  "期間ごとの合計・件数の分析",
+  "期間ごとの分析（購入済みの合計・件数と縦棒グラフ）",
   "カテゴリーを選んで保存",
+  "終了した旅行の記録の閲覧・編集・削除",
   `1つの旅行につき${FREE_LIMITS.savesPerTrip}件まで保存`,
-  `同時に管理できる旅行は${FREE_LIMITS.trips}件`,
+  `記録中の旅行は${FREE_LIMITS.trips}件まで`,
 ];
 
-/** Proで解放されること（すべて実装済み） */
+/** Proで解放されること（すべて実装済み・アプリの purchase-confirm.tsx の INCLUDED と同じ項目・同じ順） */
 export const PRO_FEATURES: readonly string[] = [
   "保存無制限",
-  "複数の旅行を同時に管理",
+  "複数の旅行を同時に管理（切り替え・終了した旅行の再開）",
   "カテゴリーで絞り込み",
-  "カテゴリー別の分析",
+  "カテゴリー別の分析（横棒グラフで金額・件数・構成比）",
   "CSVエクスポート",
 ];
 
@@ -70,6 +79,8 @@ export const PRO_FEATURES: readonly string[] = [
  * 無料版とProの比較表。
  * 本体アプリ `src/app/pro-features.tsx` の ROWS と同じ切り分け・同じ順序を保つ。
  * 「カテゴリーの保存は無料でもできる／絞り込みと分析はPro」という区別を崩さない。
+ * 先頭の「同じ」行（翻訳・分析など）はLPだけの補足。旅行の行はアプリと同じ「記録中の旅行」で書き、
+ * 「同時に管理できる旅行」「旅行作成数」とは書かない（Freeでも終了した旅行は何件でも残るため）。
  */
 export const COMPARE_ROWS: readonly {
   label: string;
@@ -79,10 +90,11 @@ export const COMPARE_ROWS: readonly {
   same?: boolean;
 }[] = [
   { label: "カメラで円換算（OCR）", free: "○", pro: "○", same: true },
-  { label: "翻訳・音声入力・読み上げ", free: "○", pro: "○", same: true },
-  { label: "買い物カレンダー", free: "○", pro: "○", same: true },
+  { label: "翻訳（リアルタイム・写真・音声）", free: "○", pro: "○", same: true },
+  { label: "カレンダー・期間ごとの分析", free: "○", pro: "○", same: true },
   { label: "保存件数（1旅行につき）", free: `${FREE_LIMITS.savesPerTrip}件`, pro: "無制限" },
-  { label: "同時に管理できる旅行", free: `${FREE_LIMITS.trips}件`, pro: "無制限" },
+  { label: "記録中の旅行", free: `${FREE_LIMITS.trips}件まで`, pro: "無制限" },
+  { label: "終了した旅行の再開", free: "—", pro: "○" },
   { label: "カテゴリー保存", free: "○", pro: "○", same: true },
   { label: "カテゴリー絞り込み", free: "—", pro: "○" },
   { label: "カテゴリー分析", free: "—", pro: "○" },
