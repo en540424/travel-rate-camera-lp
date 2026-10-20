@@ -12,6 +12,11 @@ import { FREE_LIMITS, LINKS } from "@/lib/appSpec";
  * ■ V2（2026-09）の見た目
  * 見出しとボタンを一段大きくし、ページ全体でいちばん存在感のあるブロックにする。
  * 主ボタンは白（ティール地の上で最も強い）、副ボタンは白の線。コーラルはバッジのドットと背景の微光のみ。
+ *
+ * ■ 今後のアップデート案内（2026-10-20）
+ * CTAより目立たせないよう、注記の下に細い区切り線つきの小さな文として置く。
+ * Android版は**未着手**なので「今後提供予定」とだけ書く（「開発中」「近日公開」とは書かない。
+ * 実装を始めたらここを「開発中」へ変える）。新機能は具体名を出さない（将来候補はVaultのKit概要で管理）。
  */
 const CTA_PRIMARY =
   "inline-flex items-center justify-center gap-2.5 rounded-2xl bg-white px-9 py-[22px] text-[18px] font-extrabold text-brand-deep lg:px-7 lg:py-[15px] lg:text-[16px] shadow-[0_24px_48px_-18px_rgba(0,0,0,0.6)] transition-transform hover:-translate-y-0.5";
@@ -62,6 +67,18 @@ export default function CTASection() {
           無料版は、記録中の旅行が{FREE_LIMITS.trips}件まで、
           1つの旅行につき{FREE_LIMITS.savesPerTrip}件まで保存できます。
         </p>
+
+        {/* 今後のアップデート案内（CTAより控えめに） */}
+        <div className="mx-auto mt-8 max-w-[560px] border-t border-white/[0.18] pt-6 lg:mt-5 lg:pt-4">
+          <p className="text-[12.5px] font-extrabold tracking-[0.16em] text-white/[0.78]">
+            今後のアップデート
+          </p>
+          <p className="mt-2.5 text-pretty text-[14.5px] font-medium leading-[1.9] text-white/[0.78] lg:mt-1.5 lg:text-[14px] lg:leading-[1.75]">
+            旅レートカメラは、これからもアップデートを続けていきます。
+            まずはiPhone版を公開し、Android版も今後提供予定です。
+            旅行をもっと便利にする新しい機能も、順次検討していきます。
+          </p>
+        </div>
       </div>
     </section>
   );
