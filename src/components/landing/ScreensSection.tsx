@@ -157,7 +157,7 @@ export default function ScreensSection() {
               <h3 className="mt-4 text-[clamp(20px,2vw,22px)] font-extrabold leading-snug tracking-[-0.02em] text-white lg:mt-2 lg:text-[21px]">
                 {item.title}
               </h3>
-              <p className="mt-3 max-w-[360px] text-[16px] leading-[1.95] text-ink-bright lg:mt-1.5 lg:max-w-none lg:text-[16px] lg:leading-[1.7]">
+              <p className="mt-3 max-w-[360px] lp-body text-ink-bright lg:mt-1.5 lg:max-w-none">
                 {item.desc}
               </p>
 
@@ -175,7 +175,7 @@ export default function ScreensSection() {
                         <span className="text-[14.5px] font-extrabold leading-snug text-white">
                           <span className="tabular text-brand-accent">{i + 1}.</span> {step.label}
                         </span>
-                        <span className="text-[12px] font-semibold leading-[1.5] text-ink-soft">
+                        <span className="text-[13.5px] font-semibold leading-[1.5] text-ink-soft">
                           {step.sub}
                         </span>
                       </span>

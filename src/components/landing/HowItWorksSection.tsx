@@ -85,7 +85,7 @@ export default function HowItWorksSection() {
                 <h3 className="mt-5 text-[clamp(21px,2.1vw,22px)] font-extrabold leading-snug tracking-[-0.025em] text-text lg:mt-3 lg:text-[21px]">
                   {step.title}
                 </h3>
-                <p className="mt-3 text-[16.5px] leading-[1.95] font-medium text-body-strong lg:mt-1.5 lg:text-[16px] lg:leading-[1.7]">{step.desc}</p>
+                <p className="mt-3 lp-body text-body-strong lg:mt-1.5">{step.desc}</p>
               </div>
 
               <div className="panel-phone flex justify-center px-4 py-7 lg:mx-auto lg:w-fit lg:px-6 lg:py-2">
@@ -100,7 +100,7 @@ export default function HowItWorksSection() {
           ))}
         </ol>
 
-        <p className="mt-[clamp(32px,3.6vw,40px)] inline-block rounded-2xl border border-[#CFE8E1] bg-brand-soft px-[22px] py-[18px] text-[15.5px] font-semibold leading-[1.85] text-text lg:mt-4 lg:rounded-xl lg:px-4 lg:py-2.5 lg:text-[15px] lg:leading-[1.7]">
+        <p className="mt-[clamp(32px,3.6vw,40px)] inline-block rounded-2xl border border-[#CFE8E1] bg-brand-soft px-[22px] py-[18px] text-[16px] font-semibold leading-[1.8] text-text lg:mt-4 lg:rounded-xl lg:px-5 lg:py-3 lg:text-[16px] lg:leading-[1.75]">
           無料版では、1つの旅行につき{FREE_LIMITS.savesPerTrip}件まで保存できます。
           レートは自分で入力する方式なので、換算は端末内で完結します。
         </p>

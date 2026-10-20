@@ -54,7 +54,7 @@ export default function Footer() {
               />
               <span className="text-[16.5px] font-extrabold text-white">旅レートカメラ</span>
             </div>
-            <p className="mt-[18px] text-[15px] leading-[1.9] text-ink-soft">
+            <p className="mt-[18px] lp-sub text-ink-bright">
               海外旅行の買い物で、値札にかざすだけで日本円の目安がわかるアプリです。
               レートは自分で入力する方式で、換算は端末内で完結します。
             </p>
@@ -81,7 +81,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <p className="mt-[clamp(40px,5vw,64px)] border-t border-white/[0.08] pt-6 text-[13.5px] text-ink-muted">
+        <p className="mt-[clamp(40px,5vw,64px)] border-t border-white/[0.08] pt-6 text-[14px] font-medium text-ink-soft">
           © {new Date().getFullYear()} 旅レートカメラ
         </p>
       </div>

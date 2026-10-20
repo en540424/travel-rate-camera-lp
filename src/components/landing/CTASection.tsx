@@ -32,7 +32,7 @@ export default function CTASection() {
           <br />
           暗算をやめませんか。
         </h2>
-        <p className="mx-auto mt-6 max-w-[620px] text-pretty text-[clamp(16.5px,1.6vw,17px)] leading-[1.95] text-white/[0.88] lg:mt-4 lg:text-[16px] lg:leading-[1.7]">
+        <p className="mx-auto mt-6 max-w-[620px] text-pretty lp-lead text-white/[0.93] lg:mt-4">
           値札にかざすだけで日本円がわかる。買い物の合計も、残りの予算も、
           旅行中にちゃんと見える。まずは無料でお試しください。
         </p>
@@ -57,23 +57,23 @@ export default function CTASection() {
         </div>
 
         {!LINKS.appStore && (
-          <p className="mt-7 inline-flex items-center gap-2.5 rounded-full border border-white/[0.24] bg-white/[0.12] px-5 py-[11px] text-[14px] font-bold text-white lg:mt-4 lg:px-4 lg:py-2 lg:text-[13.5px]">
+          <p className="mt-7 inline-flex items-center gap-2.5 rounded-full border border-white/[0.24] bg-white/[0.12] px-5 py-[11px] text-[14.5px] font-bold text-white lg:mt-4 lg:px-4 lg:py-2 lg:text-[14.5px]">
             <span aria-hidden className="h-[7px] w-[7px] rounded-full bg-coral-glow" />
             App Storeで公開準備中
           </p>
         )}
 
-        <p className="mt-5 text-[14px] font-medium leading-[1.9] text-white/[0.72] lg:mt-3 lg:text-[14.5px]">
+        <p className="mt-5 lp-note text-white/[0.86] lg:mt-3">
           無料版は、記録中の旅行が{FREE_LIMITS.trips}件まで、
           1つの旅行につき{FREE_LIMITS.savesPerTrip}件まで保存できます。
         </p>
 
         {/* 今後のアップデート案内（CTAより控えめに） */}
         <div className="mx-auto mt-8 max-w-[560px] border-t border-white/[0.18] pt-6 lg:mt-5 lg:pt-4">
-          <p className="text-[12.5px] font-extrabold tracking-[0.16em] text-white/[0.78]">
+          <p className="text-[13.5px] font-extrabold tracking-[0.16em] text-white/[0.86]">
             今後のアップデート
           </p>
-          <p className="mt-2.5 text-pretty text-[14.5px] font-medium leading-[1.9] text-white/[0.78] lg:mt-1.5 lg:text-[14px] lg:leading-[1.75]">
+          <p className="mt-2.5 text-pretty lp-sub text-white/[0.86] lg:mt-1.5">
             旅レートカメラは、これからもアップデートを続けていきます。
             まずはiPhone版を公開し、Android版も今後提供予定です。
             旅行をもっと便利にする新しい機能も、順次検討していきます。

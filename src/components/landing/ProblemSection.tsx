@@ -55,7 +55,7 @@ export default function ProblemSection() {
               <h3 className="mt-3.5 text-[clamp(20px,2vw,22px)] font-extrabold leading-snug tracking-[-0.02em] text-text lg:mt-2 lg:text-[21px]">
                 {problem.title}
               </h3>
-              <p className="mt-3 text-[16.5px] leading-[1.95] font-medium text-body-strong lg:mt-1.5 lg:text-[16px] lg:leading-[1.7]">{problem.desc}</p>
+              <p className="mt-3 lp-body text-body-strong lg:mt-1.5">{problem.desc}</p>
             </div>
           ))}
         </div>

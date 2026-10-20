@@ -267,3 +267,62 @@ body {
     animation: none;
   }
 }
+
+/*
+ * ===== LP本文タイポグラフィ（文字の役割ごと・2026-10-21） =====
+ * Windows（Yu Gothic）の100%表示でも拡大せずに読めることを基準にする。
+ * 見出し・CTAボタン・料金の大きな数字・ラベル（太字の小見出し）はここに含めない。
+ * 色は各要素で指定する（明るい地＝text-body-strong / text-muted-strong、濃い地＝text-ink-*）。
+ * 太さは500（Windowsで Yu Gothic Medium が使われる。400は細く薄く見える）。
+ * lg（1024px）以上で少しだけ大きくする。tablet（768px）はmobileと同じ値。
+ */
+/* 冒頭文：セクションのリード・ヒーロー説明・最終CTAの本文 */
+@utility lp-lead {
+  font-size: 16.5px;
+  line-height: 1.85;
+  font-weight: 500;
+  @media (width >= 64rem) {
+    font-size: 17.5px;
+    line-height: 1.8;
+  }
+}
+/* 本文：段落として読ませる説明（悩み・使い方・画面説明・主役カード・FAQ回答） */
+@utility lp-body {
+  font-size: 16.5px;
+  line-height: 1.85;
+  font-weight: 500;
+  @media (width >= 64rem) {
+    font-size: 17px;
+    line-height: 1.8;
+  }
+}
+/* カード本文：小さめのカード・リストの説明（機能カード・使う場面・Proが要るとき） */
+@utility lp-card {
+  font-size: 16px;
+  line-height: 1.8;
+  font-weight: 500;
+  @media (width >= 64rem) {
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+}
+/* 補助文：本文より弱いが内容を読ませる短い説明（ヒーローの補足・今後のアップデート・フッター紹介） */
+@utility lp-sub {
+  font-size: 15px;
+  line-height: 1.75;
+  font-weight: 500;
+  @media (width >= 64rem) {
+    font-size: 15.5px;
+    line-height: 1.7;
+  }
+}
+/* 注記：仕様の補足・注意書き（無料版の範囲・iOS 18・解約時の扱い） */
+@utility lp-note {
+  font-size: 15px;
+  line-height: 1.8;
+  font-weight: 500;
+  @media (width >= 64rem) {
+    font-size: 15.5px;
+    line-height: 1.75;
+  }
+}

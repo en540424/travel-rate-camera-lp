@@ -51,7 +51,7 @@ export default function PricingSection() {
             <p className="mt-[18px] text-[clamp(48px,6vw,66px)] font-extrabold leading-none tracking-[-0.04em] text-text tabular lg:mt-2 lg:text-[36px]">
               ¥0
             </p>
-            <p className="mt-5 text-[16.5px] leading-[1.9] font-medium text-body-strong lg:mt-2 lg:text-[15.5px] lg:leading-[1.65]">
+            <p className="mt-5 lp-card text-body-strong lg:mt-2">
               旅行の買い物に必要な機能は、はじめから全部入っています。
             </p>
           </div>
@@ -69,9 +69,10 @@ export default function PricingSection() {
             </div>
             <p className="mt-5 text-[17px] font-extrabold text-white tabular lg:mt-2 lg:text-[15.5px]">
               年額 ¥{PRICING.annualYen.toLocaleString("ja-JP")}
-              <span className="mt-1.5 block text-[14.5px] font-semibold leading-[1.7] text-white/[0.82] lg:ml-1 lg:mt-0 lg:inline lg:text-[13.5px] lg:leading-[1.6]">
-                （月あたり約 ¥{PRICING.annualPerMonthYen.toLocaleString("ja-JP")}・
-                月額より約{PRICING.annualDiscountPercent}%おトク）
+              <span className="mt-1.5 block text-[15px] font-semibold leading-[1.7] text-white/[0.9] lg:mt-1 lg:text-[14.5px] lg:leading-[1.6]">
+                {/* 改行は「・」の位置だけにする（語の途中で折り返さない） */}
+                <span className="inline-block">（月あたり約 ¥{PRICING.annualPerMonthYen.toLocaleString("ja-JP")}・</span>
+                <span className="inline-block">月額より約{PRICING.annualDiscountPercent}%おトク）</span>
               </span>
             </p>
           </div>
@@ -111,19 +112,19 @@ export default function PricingSection() {
                     <tr key={row.label} className="border-b border-line2 last:border-b-0">
                       <th
                         scope="row"
-                        className="px-4 py-[15px] text-[14.5px] font-bold leading-[1.5] text-text sm:px-[22px] sm:py-[17px] sm:text-[16px] lg:py-[7px] lg:text-[15px]"
+                        className="px-4 py-[15px] text-[14.5px] font-bold leading-[1.5] text-text sm:px-[22px] sm:py-[17px] sm:text-[16px] lg:py-[9px] lg:text-[15px]"
                       >
                         {row.label}
                       </th>
                       <td
-                        className={`px-1 py-[15px] text-center text-[14.5px] font-bold tabular sm:px-2 sm:py-[17px] sm:text-[16px] lg:py-[7px] lg:text-[15px] ${
+                        className={`px-1 py-[15px] text-center text-[14.5px] font-bold tabular sm:px-2 sm:py-[17px] sm:text-[16px] lg:py-[9px] lg:text-[16px] ${
                           row.free === "—" ? "text-faint2" : "text-body-strong"
                         }`}
                       >
                         {row.free}
                       </td>
                       <td
-                        className={`bg-brand-soft2 px-1 py-[15px] text-center text-[14.5px] font-extrabold tabular sm:px-2 sm:py-[17px] sm:text-[16px] lg:py-[7px] lg:text-[15px] ${
+                        className={`bg-brand-soft2 px-1 py-[15px] text-center text-[14.5px] font-extrabold tabular sm:px-2 sm:py-[17px] sm:text-[16px] lg:py-[9px] lg:text-[16px] ${
                           row.same ? "text-body-strong" : "text-coral-text"
                         }`}
                       >
@@ -145,7 +146,7 @@ export default function PricingSection() {
                 "複数の旅行を同時に記録・切り替えたい、終了した旅行を再開したい",
                 "カテゴリー別に絞り込み・分析し、CSVで書き出したい",
               ].map((item) => (
-                <li key={item} className="flex gap-2.5 text-[16px] leading-[1.85] font-medium text-body-strong lg:gap-2 lg:text-[15.5px] lg:leading-[1.6]">
+                <li key={item} className="flex gap-2.5 lp-card text-body-strong lg:gap-2">
                   <span aria-hidden className="mt-0.5 shrink-0 font-extrabold text-brand">
                     ✓
                   </span>
@@ -153,7 +154,7 @@ export default function PricingSection() {
                 </li>
               ))}
             </ul>
-            <p className="mt-6 border-t border-sand-line pt-[18px] text-[15px] leading-[1.9] font-medium text-muted-strong lg:mt-auto lg:pt-2.5 lg:text-[15px] lg:leading-[1.65]">
+            <p className="mt-6 border-t border-sand-line pt-[18px] lp-note text-muted-strong lg:mt-auto lg:pt-3">
               上限に達しても、保存済みの記録は消えません。Proを解約した場合も、
               それまでに保存した記録や旅行のデータはそのまま残ります。
               無料版でも、終了した旅行の記録は閲覧・編集・削除できます（旅行の再開はPro）。

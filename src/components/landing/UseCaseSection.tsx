@@ -54,10 +54,10 @@ export default function UseCaseSection() {
                   <p className="text-[17px] font-extrabold tracking-[-0.01em] text-text lg:text-[16px]">
                     {useCase.place}
                   </p>
-                  <p className="mt-0.5 text-[13px] font-extrabold text-coral-text lg:text-[12.5px]">{useCase.tag}</p>
+                  <p className="mt-0.5 text-[13.5px] font-extrabold text-coral-text">{useCase.tag}</p>
                 </div>
               </div>
-              <p className="mt-4 text-[15.5px] leading-[1.9] font-medium text-body-strong lg:mt-2 lg:text-[15.5px] lg:leading-[1.6]">{useCase.body}</p>
+              <p className="mt-4 lp-card text-body-strong lg:mt-2.5">{useCase.body}</p>
             </article>
           ))}
         </div>

@@ -42,18 +42,27 @@ export default function HeroSection() {
               <span className="text-brand-accent">日本円</span>が、すぐ出る。
             </h1>
 
-            <p className="mt-6 max-w-[540px] text-pretty text-[clamp(16.5px,1.5vw,17px)] leading-[1.95] text-ink-lead lg:mt-5 lg:leading-[1.8]">
+            <p className="mt-6 max-w-[540px] text-pretty lp-lead text-ink-lead lg:mt-5">
               「₩42,900って、結局いくら？」——
               カメラを向けるだけで、自分で決めたレートの日本円が大きく出ます。
               気になったものは候補として保存。購入済みの合計から、残り予算が自動で引かれます。
             </p>
 
             {/* 3点の要点 */}
-            <dl className="mt-8 grid max-w-[560px] gap-x-6 gap-y-[18px] sm:grid-cols-3 lg:mt-6">
+            <dl className="mt-8 grid max-w-[600px] gap-x-5 gap-y-[18px] sm:grid-cols-3 lg:mt-6">
               {[
-                { t: "6通貨に対応", d: "ウォン・ドル・ユーロほか" },
+                {
+                  t: "6通貨に対応",
+                  d: (
+                    <>
+                      ウォン・ドル・
+                      <br className="hidden sm:inline" />
+                      ユーロほか
+                    </>
+                  ),
+                },
                 { t: "端末内で計算", d: "電波が不安定でも動く" },
-                /* 翻訳まわりは「何ができるか」を具体的に。3列（sm以上）では各列が約150pxなので、
+                /* 翻訳まわりは「何ができるか」を具体的に。3列（sm以上）では各列が約170px（説明は15.5px）なので、
                    見出しは1行に収め、説明側を2行に分ける。
                    2026-10：カメラにかざすリアルタイム翻訳・写真翻訳を追加（アプリの翻訳タブの入力方法と同じ）。
                    翻訳はiOS 18以降（FAQ・料金の注記で明記） */
@@ -73,7 +82,7 @@ export default function HeroSection() {
                   <dt className="text-[15.5px] font-extrabold leading-[1.4] text-white">
                     {item.t}
                   </dt>
-                  <dd className="mt-1 text-[13.5px] font-medium leading-[1.65] text-ink-soft">
+                  <dd className="mt-1 lp-sub text-ink-soft">
                     {item.d}
                   </dd>
                 </div>
@@ -102,7 +111,7 @@ export default function HeroSection() {
               </a>
             </div>
 
-            <p className="mt-5 text-[14px] font-medium leading-[1.8] text-ink-soft lg:mt-4">
+            <p className="mt-5 lp-sub text-ink-soft lg:mt-4">
               App Storeで公開準備中。無料版で、1つの旅行につき
               {FREE_LIMITS.savesPerTrip}件まで保存できます。
             </p>
@@ -120,7 +129,7 @@ export default function HeroSection() {
               </PhoneFrame>
 
               {/* モックではなく実装どおりの画面であることを明示する */}
-              <span className="inline-flex items-center gap-2.5 text-[11px] font-extrabold tracking-[0.18em] text-ink-muted">
+              <span className="inline-flex items-center gap-2.5 text-[12px] font-extrabold tracking-[0.18em] text-ink-muted">
                 <span aria-hidden className="h-px w-[26px] bg-ink-muted/50" />
                 実際のアプリ画面
                 <span aria-hidden className="h-px w-[26px] bg-ink-muted/50" />
@@ -132,20 +141,20 @@ export default function HeroSection() {
         {/* 対応通貨。Heroの足元を締める帯 */}
         <div className="mt-[clamp(40px,5vw,44px)] border-t border-white/[0.12] pb-[20px] pt-[16px] lg:mt-8 lg:pb-4 lg:pt-3.5">
           <div className="flex flex-wrap items-center gap-x-[22px] gap-y-3">
-            <span className="text-[12px] font-extrabold tracking-[0.16em] text-ink-muted">
+            <span className="text-[13px] font-extrabold tracking-[0.16em] text-ink-muted">
               対応通貨
             </span>
             {CURRENCIES.map((currency) => (
               <span
                 key={currency.code}
-                className="flex items-center gap-[7px] text-[14px] font-bold text-ink-bright"
+                className="flex items-center gap-[7px] text-[15px] font-bold text-ink-bright"
               >
                 <span aria-hidden>{currency.flag}</span>
                 {currency.label}
                 <span className="font-extrabold text-brand-accent tabular">{currency.symbol}</span>
               </span>
             ))}
-            <span className="text-[13px] font-semibold text-ink-muted">
+            <span className="text-[14.5px] font-semibold text-ink-soft">
               ／ 国内は「円」モードで換算なし
             </span>
           </div>

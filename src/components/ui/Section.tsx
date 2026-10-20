@@ -50,7 +50,7 @@ export function SectionHeading({
     coral: "bg-coral",
   }[tone];
   const titleColor = isDark ? "text-white" : "text-text";
-  const leadColor = isDark ? "text-ink-bright" : "font-medium text-body-strong";
+  const leadColor = isDark ? "text-ink-bright" : "text-body-strong";
 
   const eyebrowEl = eyebrow && (
     <span
@@ -76,7 +76,7 @@ export function SectionHeading({
 
   const leadEl = lead && (
     <p
-      className={`text-pretty text-[clamp(16px,1.5vw,17.5px)] leading-[1.95] lg:text-[17px] lg:leading-[1.72] ${leadColor}`}
+      className={`text-pretty lp-lead ${leadColor}`}
     >
       {lead}
     </p>
