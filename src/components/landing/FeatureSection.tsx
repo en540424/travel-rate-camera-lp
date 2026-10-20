@@ -170,7 +170,7 @@ export default function FeatureSection() {
           無料版でも、カメラでの円換算・翻訳・音声入力・読み上げは回数の制限なく使えます。
           保存は1つの旅行につき{FREE_LIMITS.savesPerTrip}件、
           記録中の旅行は{FREE_LIMITS.trips}件までです（終了した旅行の記録は残り、あとから編集もできます）。
-          翻訳機能はiOS 18以降で使えます。
+          翻訳機能（音声入力・読み上げ、カメラにかざしたときの翻訳表示を含む）はiOS 18以降で使えます。
         </p>
       </div>
     </section>
