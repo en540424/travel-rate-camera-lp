@@ -18,7 +18,7 @@ export default function TermsPage() {
           <h1 className="text-2xl sm:text-3xl font-bold text-text mb-2">
             利用規約
           </h1>
-          <p className="text-faint text-sm mb-10">制定日：2026年7月7日　最終改定日：2026年9月11日</p>
+          <p className="text-faint text-sm mb-10">制定日：2026年7月7日　最終改定日：2026年10月20日</p>
 
           <div className="space-y-10 text-body leading-relaxed text-[15px]">
             <p>
@@ -66,7 +66,7 @@ export default function TermsPage() {
                 第5条（有料プラン「Pro」・自動更新サブスクリプション）
               </h2>
               <p className="mb-3">
-                本アプリの一部の機能（保存件数・旅行作成数の上限解除、カテゴリー絞り込み・分析、CSV書き出しなど。内容はアプリ内の表示を正とします）は、有料プラン「Pro」の契約者のみご利用いただけます。
+                本アプリの一部の機能（保存件数の上限解除、複数の旅行の同時管理、カテゴリー絞り込み・分析、CSV書き出しなど。内容はアプリ内の表示を正とします）は、有料プラン「Pro」の契約者のみご利用いただけます。
               </p>
               <ul className="list-disc list-inside space-y-1 mb-3">
                 <li>Proは月額または年額の自動更新サブスクリプションとして、Apple社のApp Storeを通じて提供します。価格はアプリ内およびApp Storeの表示を正とします。</li>
@@ -75,7 +75,7 @@ export default function TermsPage() {
                 <li>解約後も、契約期間の終了日までは引き続きProの機能をご利用いただけます。期間途中の解約に対する日割り返金は行いません。</li>
                 <li>返金については、Apple社の定める規定・手続きに従います。当方が直接返金を行うことはできません。</li>
                 <li>機種変更などで契約状態が反映されない場合は、アプリ内の「購入を復元」から、同じApple IDでの購入を復元できます。</li>
-                <li>Proの契約が終了した場合、新規の保存・旅行作成などは無料版の上限に戻りますが、契約中に保存した記録・写真・旅行は削除されず、引き続き閲覧・編集・削除できます。</li>
+                <li>Proの契約が終了した場合、新しい記録の保存や記録できる旅行の数などは無料版の範囲に戻りますが、契約中に保存した記録・写真・旅行は削除されず、引き続き閲覧できます。保存済みの記録は、引き続き編集・削除できます。</li>
                 <li>当方は、Proで提供する機能の内容や価格を、予告のうえ変更することがあります。</li>
               </ul>
             </section>
