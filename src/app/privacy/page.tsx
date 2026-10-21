@@ -18,7 +18,7 @@ export default function PrivacyPage() {
           <h1 className="text-2xl sm:text-3xl font-bold text-text mb-2">
             プライバシーポリシー
           </h1>
-          <p className="text-faint text-sm mb-10">制定日：2026年7月7日　最終改定日：2026年10月20日</p>
+          <p className="text-faint text-sm mb-10">制定日：2026年7月7日　最終改定日：2026年10月21日</p>
 
           <div className="space-y-10 text-body leading-relaxed text-[15px]">
             <p>
