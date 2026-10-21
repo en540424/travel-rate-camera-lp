@@ -12,21 +12,21 @@ import { FREE_LIMITS, LINKS, PRICING } from "@/lib/appSpec";
  * 罫で区切る一覧から、白いカードを縦に並べる形にして質問／回答の階層をはっきりさせる。
  * 最初の1問だけ開いた状態にして「開くと回答が出る」ことを示す。
  *
- * desktop（lg以上）は13問を一度に多く見渡せるよう、行の高さ・padding・行間gapを詰める
- * （質問 16.5px / 回答 15.5px の文字サイズは変えない）。
+ * desktop（lg以上）も質問カードの間に呼吸できる余白を取り、回答は900pxの広い幅で読ませる。
+ * 枠線があるので影は付けない（2026-10-21：13枚の枠＋影が並ぶと線が多く見えるため）。
  */
 const FAQS = [
   {
     q: "無料で使えますか？",
-    a: `はい。カメラでの円換算・通貨換算・翻訳（リアルタイム翻訳・写真翻訳を含む）・音声入力・読み上げ・買い物カレンダー・期間ごとの分析は、無料版で回数の制限なくお使いいただけます。無料版では、記録中の旅行は${FREE_LIMITS.trips}件まで、1つの旅行につき${FREE_LIMITS.savesPerTrip}件まで保存できます。`,
+    a: `はい。カメラでの円換算・通貨換算・翻訳（リアルタイム・写真・音声入力・読み上げ）・買い物カレンダー・期間ごとの分析は、無料版で回数の制限なくお使いいただけます。無料版で保存できるのは、記録中の旅行${FREE_LIMITS.trips}件・1つの旅行につき${FREE_LIMITS.savesPerTrip}件までです。`,
   },
   {
     q: "レートは自動で取得されますか？",
-    a: "いいえ。レートはご自身で入力していただく方式です。両替時のレートやカード決済のレートなど、実際にご自身が使うレートを入力できるため、感覚に合う金額で判断できます。旅行前に入力しておけば、現地ですぐ使えます。",
+    a: "いいえ。両替やカード決済など、実際にご自身が使うレートを入力する方式です。旅行前に入力しておけば、現地ですぐ使えます。",
   },
   {
     q: "通貨記号は自動で判定されますか？",
-    a: "いいえ。事前に「USD→JPY」「KRW→JPY」のように換算モードを選んでいただく方式です。読み取りの精度と速度を優先した設計のため、数字の読み取りは安定して動作します。",
+    a: "いいえ。事前に「USD→JPY」「KRW→JPY」のように換算モードを選んでいただく方式です。そのぶん、数字の読み取りが速く安定します。",
   },
   {
     q: "電波がない場所でも使えますか？",
@@ -38,7 +38,7 @@ const FAQS = [
   },
   {
     q: "カレンダーや分析は無料で使えますか？",
-    a: "買い物カレンダーと、期間ごとの分析（今日・月・年の購入済みの合計・件数と、日別・月別の棒グラフ）は無料版でお使いいただけます。カテゴリー別の横棒グラフ（金額・件数・構成比）と、カテゴリーでの絞り込み、CSV書き出しがPro版の機能です。",
+    a: "買い物カレンダーと期間ごとの分析（今日・月・年の購入済みの合計・件数、日別・月別の棒グラフ）は、無料版でお使いいただけます。カテゴリー別の分析（金額・件数・構成比）、カテゴリーでの絞り込み、CSV書き出しはPro版の機能です。",
   },
   {
     q: "旅行を終了したら、記録は消えますか？",
@@ -62,7 +62,7 @@ const FAQS = [
   },
   {
     q: "翻訳はどのiPhoneで使えますか？",
-    a: "翻訳タブ（テキスト・音声入力・読み上げ・写真翻訳・リアルタイム翻訳）と、カメラにかざしたときの翻訳表示は、iPhoneの翻訳機能を使うため iOS 18以降で利用できます。言語によっては、はじめに言語データのダウンロードが必要です。値札を撮影しての円換算や記録・カレンダー・分析は、iOS 18より前のバージョンでもお使いいただけます。",
+    a: "翻訳タブ（テキスト・音声入力・読み上げ・写真翻訳・リアルタイム翻訳）と、カメラにかざしたときの翻訳表示は、iPhoneの翻訳機能を使うため iOS 18以降で利用できます。言語によっては、はじめに言語データのダウンロードが必要です。値札の円換算や記録・カレンダー・分析は、iOS 18より前でもお使いいただけます。",
   },
   {
     q: "日本円から外貨への換算もできますか？",
@@ -72,19 +72,19 @@ const FAQS = [
 
 export default function FAQSection() {
   return (
-    <section id="faq" className="ground-sand section-pad scroll-mt-20 lg:py-10">
+    <section id="faq" className="ground-sand section-pad scroll-mt-20">
       <div className="container-lp max-w-[900px]">
         <SectionHeading tone="coral" eyebrow="FAQ" title="よくある質問" />
 
-        <div className="mt-[clamp(32px,4vw,48px)] flex flex-col gap-3 lg:mt-3 lg:gap-1.5">
+        <div className="mt-[clamp(32px,4vw,48px)] flex flex-col gap-3 lg:mt-10">
           {FAQS.map((faq, index) => (
             <details
               key={faq.q}
               open={index === 0}
-              className="group rounded-[18px] border border-faq-border bg-white px-6 py-5 shadow-[0_10px_24px_-22px_rgba(80,60,30,0.5)] lg:rounded-[14px] lg:px-5 lg:py-2"
+              className="group rounded-[18px] border border-faq-border bg-white px-6 py-5 lg:px-7 lg:py-4"
             >
-              <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-[17px] font-extrabold leading-[1.6] text-text marker:hidden sm:text-[17.5px] lg:text-[16.5px] lg:leading-[1.45]">
-                <span>{faq.q}</span>
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-[17px] font-extrabold leading-[1.6] text-text marker:hidden sm:text-[17.5px] lg:text-[16.5px] lg:leading-[1.5]">
+                <span className="[word-break:auto-phrase]">{faq.q}</span>
                 <span
                   aria-hidden
                   className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-soft text-[16px] font-extrabold text-brand-dark transition-transform group-open:rotate-45 lg:mt-0 lg:h-6 lg:w-6 lg:text-[14px]"
@@ -92,12 +92,12 @@ export default function FAQSection() {
                   ＋
                 </span>
               </summary>
-              <p className="mt-4 lp-body text-body-strong lg:mt-2 lg:pb-1.5">{faq.a}</p>
+              <p className="mt-4 lp-body text-body-strong lg:mt-3 lg:pb-1">{faq.a}</p>
             </details>
           ))}
         </div>
 
-        <p className="mt-[clamp(32px,4vw,44px)] text-center lp-card text-body-strong lg:mt-4">
+        <p className="mt-[clamp(32px,4vw,44px)] text-center lp-card text-body-strong lg:mt-8">
           ほかに知りたいことがあれば、
           <a
             href={LINKS.contact}

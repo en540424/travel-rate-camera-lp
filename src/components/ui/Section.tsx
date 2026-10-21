@@ -68,7 +68,7 @@ export function SectionHeading({
 
   const titleEl = (
     <h2
-      className={`text-balance ${titleSize} font-extrabold leading-[1.26] tracking-[-0.03em] ${titleColor} lg:leading-[1.2]`}
+      className={`text-balance [word-break:auto-phrase] ${titleSize} font-extrabold leading-[1.26] tracking-[-0.03em] ${titleColor} lg:leading-[1.2]`}
     >
       {title}
     </h2>

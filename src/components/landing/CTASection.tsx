@@ -23,7 +23,7 @@ const CTA_PRIMARY =
 
 export default function CTASection() {
   return (
-    <section id="cta" className="ground-cta relative scroll-mt-20 overflow-hidden py-[clamp(84px,10vw,92px)] lg:py-14">
+    <section id="cta" className="ground-cta relative scroll-mt-20 overflow-hidden py-[clamp(84px,10vw,92px)] lg:py-20">
       <div aria-hidden className="grid-overlay pointer-events-none absolute inset-0" />
 
       <div className="container-lp relative max-w-[840px] text-center">
@@ -32,12 +32,11 @@ export default function CTASection() {
           <br />
           暗算をやめませんか。
         </h2>
-        <p className="mx-auto mt-6 max-w-[620px] text-pretty lp-lead text-white/[0.93] lg:mt-4">
-          値札にかざすだけで日本円がわかる。買い物の合計も、残りの予算も、
-          旅行中にちゃんと見える。まずは無料でお試しください。
+        <p className="mx-auto mt-6 max-w-[620px] text-pretty lp-lead text-white/[0.93] lg:mt-5">
+          値札にかざすだけで日本円がわかる。まずは無料でお試しください。
         </p>
 
-        <div className="mt-[clamp(34px,4vw,46px)] flex flex-col items-center justify-center gap-3.5 sm:flex-row sm:flex-wrap lg:mt-6">
+        <div className="mt-[clamp(34px,4vw,46px)] flex flex-col items-center justify-center gap-3.5 sm:flex-row sm:flex-wrap lg:mt-8">
           {LINKS.appStore ? (
             <a href={LINKS.appStore} className={CTA_PRIMARY}>
               App Storeで入手
@@ -63,20 +62,17 @@ export default function CTASection() {
           </p>
         )}
 
-        <p className="mt-5 lp-note text-white/[0.86] lg:mt-3">
-          無料版は、記録中の旅行が{FREE_LIMITS.trips}件まで、
-          1つの旅行につき{FREE_LIMITS.savesPerTrip}件まで保存できます。
+        <p className="mt-5 lp-note text-white/[0.86] lg:mt-4">
+          無料版は、記録中の旅行{FREE_LIMITS.trips}件・1つの旅行につき{FREE_LIMITS.savesPerTrip}件まで保存できます。
         </p>
 
         {/* 今後のアップデート案内（CTAより控えめに） */}
-        <div className="mx-auto mt-8 max-w-[560px] border-t border-white/[0.18] pt-6 lg:mt-5 lg:pt-4">
+        <div className="mx-auto mt-8 max-w-[560px] border-t border-white/[0.18] pt-6 lg:mt-8 lg:pt-6">
           <p className="text-[13.5px] font-extrabold tracking-[0.16em] text-white/[0.86]">
             今後のアップデート
           </p>
-          <p className="mt-2.5 text-pretty lp-sub text-white/[0.86] lg:mt-1.5">
-            旅レートカメラは、これからもアップデートを続けていきます。
-            まずはiPhone版を公開し、Android版も今後提供予定です。
-            旅行をもっと便利にする新しい機能も、順次検討していきます。
+          <p className="mt-2.5 text-pretty lp-sub text-white/[0.86] lg:mt-2">
+            まずはiPhone版を公開し、Android版も今後提供予定です。これからも改善を続けていきます。
           </p>
         </div>
       </div>

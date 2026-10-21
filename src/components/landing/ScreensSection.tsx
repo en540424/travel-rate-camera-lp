@@ -31,7 +31,8 @@ import { SectionHeading, Pill } from "@/components/ui/Section";
  *
  * ■ 2026-10 追従
  * 翻訳タブに入力方法「テキスト・音声 / 写真 / カメラ」が増えた（写真翻訳・リアルタイム翻訳）。
- * 端末モックは「テキスト・音声」を選んだ状態のまま切替を描き、説明文で写真・カメラにも触れる。
+ * 端末モックは「テキスト・音声」を選んだ状態のまま切替を描く。写真・カメラ翻訳はFeatureSectionの小カードで説明する
+ * （2026-10-21：中央揃えの説明文が5行に伸びていたため、ここは「話す→翻訳→読み上げ」に絞った）。
  * 分析はアプリの再設計（黒いまとめ＋縦棒グラフ＝無料／カテゴリー別の横棒グラフ＝Pro）に合わせた。
  * 翻訳はiOS 18以降（FAQ・機能紹介の注記で明記）。
  */
@@ -97,21 +98,21 @@ const SCREENS = [
         言葉が通じなくても、<span className="inline-block">その場で。</span>
       </>
     ),
-    desc: "日本語で話すと文字になり、ボタンひとつで現地の言葉に翻訳。訳文を読み上げれば、店員さんとのやり取りにそのまま使えます。メニューや看板は、カメラにかざすか写真に撮れば訳せます。",
+    desc: "話した日本語を現地の言葉に翻訳して、そのまま読み上げ。店員さんとのやり取りに使えます。",
     screen: <TranslationScreen />,
     alt: "翻訳画面。入力方法の切替（テキスト・音声／写真／カメラ）の下で、日本語から韓国語へ「これのいちばん小さいサイズはありますか？」を翻訳し、読み上げとコピーのボタンが並んでいる",
   },
   {
     tab: "カレンダー",
     title: "いつ、何を買ったか",
-    desc: "買い物カレンダーで、日ごとの記録を振り返れます。記録のある日には国旗と、購入済み・候補のしるしが付きます。",
+    desc: "日ごとの買い物を、カレンダーで振り返れます。",
     screen: <CalendarScreen />,
     alt: `買い物カレンダー画面。9月の日付グリッドに記録のある日の印が付き、月合計として購入済み${TOTALS.purchasedJpy}・候補${TOTALS.candidateJpy}が出ている`,
   },
   {
     tab: "分析",
     title: "何にいくら使ったか",
-    desc: "購入済みの合計と日ごとの棒グラフは無料で見られます。カテゴリー別の金額・件数・構成比（横棒グラフ）はPro。",
+    desc: "購入済みの合計と日ごとの棒グラフは無料。カテゴリー別の分析はPro。",
     screen: <AnalyticsScreen />,
     alt: `分析画面。黒いカードに2026年9月の購入済みの合計${TOTALS.purchasedJpy}と候補合計${TOTALS.candidateJpy}、その下に日別の購入済み金額の縦棒グラフ、Proのカテゴリー別の横棒グラフが並んでいる`,
   },
@@ -121,7 +122,7 @@ export default function ScreensSection() {
   return (
     <section
       id="screens"
-      className="ground-ink-alt section-pad relative scroll-mt-20 overflow-hidden lg:py-10"
+      className="ground-ink-alt section-pad relative scroll-mt-20 overflow-hidden"
     >
       <div aria-hidden className="grid-overlay pointer-events-none absolute inset-0" />
 
@@ -137,10 +138,10 @@ export default function ScreensSection() {
               旅の記録として残る。
             </>
           }
-          lead="下はすべて実装どおりの画面です。翻訳も、カレンダーも、期間ごとの分析も、無料版で使えます。"
+          lead="すべて実際のアプリ画面です。翻訳・カレンダー・分析も無料で使えます。"
         />
 
-        <div className="mt-[clamp(44px,5vw,56px)] grid gap-14 md:grid-cols-3 md:gap-[clamp(32px,3.4vw,40px)] lg:mt-4 lg:gap-6">
+        <div className="mt-[clamp(44px,5vw,56px)] grid gap-14 md:grid-cols-3 md:gap-[clamp(32px,3.4vw,40px)] lg:mt-12 lg:gap-10">
           {SCREENS.map((item) => (
             <div key={item.tab} className="flex flex-col items-center text-center">
               <PhoneFrame
@@ -151,18 +152,18 @@ export default function ScreensSection() {
                 {item.screen}
               </PhoneFrame>
 
-              <div className="mt-7 lg:mt-2.5">
+              <div className="mt-7 lg:mt-5">
                 <Pill tone="dark">{item.tab}タブ</Pill>
               </div>
-              <h3 className="mt-4 text-[clamp(20px,2vw,22px)] font-extrabold leading-snug tracking-[-0.02em] text-white lg:mt-2 lg:text-[21px]">
+              <h3 className="mt-4 text-[clamp(20px,2vw,22px)] font-extrabold leading-snug tracking-[-0.02em] text-white lg:mt-3 lg:text-[21px]">
                 {item.title}
               </h3>
-              <p className="mt-3 max-w-[360px] lp-body text-ink-bright lg:mt-1.5 lg:max-w-none">
+              <p className="mt-3 max-w-[340px] text-pretty lp-body text-ink-bright lg:mt-2">
                 {item.desc}
               </p>
 
               {item.featured && (
-                <ol className="relative mt-5 grid w-full max-w-[326px] grid-cols-3 gap-2.5 md:max-w-none md:grid-cols-1 md:gap-2 lg:mt-3 lg:grid-cols-3 lg:gap-2.5">
+                <ol className="relative mt-5 grid w-full max-w-[326px] grid-cols-3 gap-2.5 md:max-w-none md:grid-cols-1 md:gap-2 lg:mt-5 lg:grid-cols-3 lg:gap-2.5">
                   {TRANSLATION_STEPS.map((step, i) => (
                     <li
                       key={step.label}

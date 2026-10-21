@@ -9,39 +9,40 @@ import { SectionHeading } from "@/components/ui/Section";
  * カードは「できること」の小カードと同じ型（白・radius 20・薄い影）で揃え、
  * 国旗を丸いタイルに置いて場面の違いを一目で分ける。
  * タグは coral-text（文字が絡む強調は暗いコーラルのみ・HANDOFF §4-2）。
+ * 本文は場面が一目でわかる1文にする。768pxで3列にすると1行が8〜9字に細切れになるため、3列はlg以上だけ。グレーの地と白カードの明暗差で区切れるので、枠線は付けず影だけにする（2026-10-21）。
  */
 const CASES = [
   {
     flag: "🇰🇷",
     place: "韓国・明洞",
     tag: "コスメのまとめ買い",
-    body: "3つ4つとカゴに入れるうちに合計が読めなくなる。1点ずつ保存しておけば、レジに並ぶ前に「今いくら分か」がわかります。",
+    body: "カゴに入れるたびに保存すれば、レジの前に合計がわかります。",
   },
   {
     flag: "🇹🇭",
     place: "タイ・バンコク",
     tag: "値札のない市場",
-    body: "値札がない店では、聞いた金額を手入力で記録。翻訳と読み上げがあるので、やり取りで詰まりません。",
+    body: "聞いた金額は手入力で記録。翻訳と読み上げで、やり取りも安心。",
   },
   {
     flag: "🇪🇺",
     place: "ヨーロッパ",
     tag: "予算を決めた旅",
-    body: "出発前に予算を決めておけば、購入済みの合計が自動で引かれます。最終日に残りいくら使えるかが見えます。",
+    body: "購入済みの合計が予算から自動で引かれ、残りがいつでも見えます。",
   },
 ];
 
 export default function UseCaseSection() {
   return (
-    <section className="section-pad bg-screen lg:py-10">
+    <section className="section-pad bg-screen">
       <div className="container-lp max-w-lp">
         <SectionHeading eyebrow="使う場面" title="旅先での、こんな場面で。" />
 
-        <div className="mt-[clamp(36px,4vw,56px)] grid gap-[clamp(18px,2vw,26px)] md:grid-cols-3 lg:mt-5 lg:gap-3.5">
+        <div className="mt-[clamp(36px,4vw,56px)] grid gap-[clamp(18px,2vw,26px)] lg:mt-10 lg:grid-cols-3 lg:gap-6">
           {CASES.map((useCase) => (
             <article
               key={useCase.place}
-              className="rounded-[20px] border border-line-strong bg-white px-6 py-[26px] shadow-[0_12px_28px_-22px_rgba(16,60,54,0.5)] lg:rounded-2xl lg:px-5 lg:py-3.5"
+              className="rounded-[20px] bg-white px-6 py-[26px] shadow-[0_12px_28px_-22px_rgba(16,60,54,0.5)] lg:px-7 lg:py-6"
             >
               <div className="flex items-center gap-3">
                 <span
@@ -57,7 +58,7 @@ export default function UseCaseSection() {
                   <p className="mt-0.5 text-[13.5px] font-extrabold text-coral-text">{useCase.tag}</p>
                 </div>
               </div>
-              <p className="mt-4 lp-card text-body-strong lg:mt-2.5">{useCase.body}</p>
+              <p className="mt-4 lp-card text-body-strong">{useCase.body}</p>
             </article>
           ))}
         </div>

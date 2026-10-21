@@ -218,9 +218,10 @@ body {
    @utility で定義しているのは、Tailwindの max-w-* と同じ層に置いて上書きを効かせるため。 */
 @utility section-pad {
   padding-block: clamp(76px, 9vw, 84px);
-  /* desktop: セクションの上下枠を詰める。中身の文字は縮めず、枠で密度を作る */
+  /* desktop: 以前は48px（各セクションで40px）まで詰めていたが、情報が詰まって目が疲れるため
+     2026-10-21 に戻した。ページは縦に伸びるが、セクションごとに一息つける余白を優先する */
   @media (width >= 1024px) {
-    padding-block: 48px;
+    padding-block: 80px;
   }
 }
 
@@ -275,9 +276,15 @@ body {
  * 色は各要素で指定する（明るい地＝text-body-strong / text-muted-strong、濃い地＝text-ink-*）。
  * 太さは500（Windowsで Yu Gothic Medium が使われる。400は細く薄く見える）。
  * lg（1024px）以上で少しだけ大きくする。tablet（768px）はmobileと同じ値。
+ *
+ * 改行（2026-10-21）：word-break: auto-phrase で和文を文節の切れ目で折り返し（Chrome/Edge。html lang="ja" が前提）、
+ * text-wrap: pretty で最終行に1〜2文字だけ残る折り返しを避ける。非対応ブラウザでは従来どおりの折り返しになるだけ。
+ * 端末モック（mock配下）の文字には効かせない（実画面の再現を変えないため、ここに限定している）。
  */
 /* 冒頭文：セクションのリード・ヒーロー説明・最終CTAの本文 */
 @utility lp-lead {
+  text-wrap: pretty;
+  word-break: auto-phrase;
   font-size: 16.5px;
   line-height: 1.85;
   font-weight: 500;
@@ -288,6 +295,8 @@ body {
 }
 /* 本文：段落として読ませる説明（悩み・使い方・画面説明・主役カード・FAQ回答） */
 @utility lp-body {
+  text-wrap: pretty;
+  word-break: auto-phrase;
   font-size: 16.5px;
   line-height: 1.85;
   font-weight: 500;
@@ -298,6 +307,8 @@ body {
 }
 /* カード本文：小さめのカード・リストの説明（機能カード・使う場面・Proが要るとき） */
 @utility lp-card {
+  text-wrap: pretty;
+  word-break: auto-phrase;
   font-size: 16px;
   line-height: 1.8;
   font-weight: 500;
@@ -308,6 +319,8 @@ body {
 }
 /* 補助文：本文より弱いが内容を読ませる短い説明（ヒーローの補足・今後のアップデート・フッター紹介） */
 @utility lp-sub {
+  text-wrap: pretty;
+  word-break: auto-phrase;
   font-size: 15px;
   line-height: 1.75;
   font-weight: 500;
@@ -318,6 +331,8 @@ body {
 }
 /* 注記：仕様の補足・注意書き（無料版の範囲・iOS 18・解約時の扱い） */
 @utility lp-note {
+  text-wrap: pretty;
+  word-break: auto-phrase;
   font-size: 15px;
   line-height: 1.8;
   font-weight: 500;

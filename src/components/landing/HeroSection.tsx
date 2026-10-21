@@ -1,6 +1,6 @@
 import PhoneFrame from "@/components/mock/PhoneFrame";
 import OcrResultScreen from "@/components/mock/screens/OcrResultScreen";
-import { CURRENCIES, FREE_LIMITS, LINKS } from "@/lib/appSpec";
+import { CURRENCIES, LINKS } from "@/lib/appSpec";
 
 /**
  * Hero。LPで最も重要なブロック。
@@ -42,10 +42,9 @@ export default function HeroSection() {
               <span className="text-brand-accent">日本円</span>が、すぐ出る。
             </h1>
 
+            {/* 2文に絞る（2026-10-21）。JSXで改行すると和文の間に空白が入るので1行で書く */}
             <p className="mt-6 max-w-[540px] text-pretty lp-lead text-ink-lead lg:mt-5">
-              「₩42,900って、結局いくら？」——
-              カメラを向けるだけで、自分で決めたレートの日本円が大きく出ます。
-              気になったものは候補として保存。購入済みの合計から、残り予算が自動で引かれます。
+              カメラを向けるだけで、自分で決めたレートの日本円が大きく出ます。買ったものを保存すれば、残り予算も自動で計算。
             </p>
 
             {/* 3点の要点 */}
@@ -111,10 +110,8 @@ export default function HeroSection() {
               </a>
             </div>
 
-            <p className="mt-5 lp-sub text-ink-soft lg:mt-4">
-              App Storeで公開準備中。無料版で、1つの旅行につき
-              {FREE_LIMITS.savesPerTrip}件まで保存できます。
-            </p>
+            {/* 無料版の上限は料金・最終CTAで示すので、ここでは公開状況だけにする */}
+            <p className="mt-5 lp-sub text-ink-soft lg:mt-4">App Storeで公開準備中。基本機能は無料で使えます。</p>
           </div>
 
           {/* ── 端末モック（主役） ── */}

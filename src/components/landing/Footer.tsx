@@ -55,8 +55,7 @@ export default function Footer() {
               <span className="text-[16.5px] font-extrabold text-white">旅レートカメラ</span>
             </div>
             <p className="mt-[18px] lp-sub text-ink-bright">
-              海外旅行の買い物で、値札にかざすだけで日本円の目安がわかるアプリです。
-              レートは自分で入力する方式で、換算は端末内で完結します。
+              値札にかざすだけで、日本円の目安がわかる海外旅行アプリ。
             </p>
           </div>
 
