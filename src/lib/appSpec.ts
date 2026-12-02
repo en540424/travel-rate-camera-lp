@@ -13,11 +13,13 @@
  *   - 下タブ構成    : src/app/(tabs)/_layout.tsx
  *   - 通貨          : src/constants/currencies.ts
  *   - カテゴリー    : src/config/categories.ts
- *   - 価格          : Human確定値（月額¥500／年額¥4,000）
+ *   - 価格          : Human確定値（月額¥500／年額¥4,000）。Pro+ は未確定（PRO_PLUS_PRICING = null）
+ *   - Pro+          : src/components/proplus/plan-compare.tsx（3プラン比較）／src/lib/proplus/proplus-purchase-core.ts
+ *                     （買い物マップ・旅行の予定）。AI翻訳は初回公開で提供できるか未定のため LP には書かない
  *
  * ルール：
  *   1. **未実装の機能をここへ書かない。** 将来候補は FUTURE_CANDIDATES に隔離し、
- *      LP本文（Free/Proの表）からは参照しない
+ *      LP本文（Free/Pro/Pro+の表）からは参照しない
  *   2. 各セクションのコピーはこのファイルを読む。コンポーネント側に数値を直書きしない
  *   3. アプリ側の仕様が変わったら、まずここを直す
  *   4. `travel-rate-camera-app/ss_*.png`（2026-06・旧青テーマ・4タブ）と
@@ -76,6 +78,35 @@ export const PRO_FEATURES: readonly string[] = [
 ];
 
 /**
+ * LPにPro+（Free/Pro/Pro+の3プラン）を載せるかどうか。
+ *
+ * **アプリの初回公開でPro+を提供するかどうか（Human判断）と必ず一致させる。**
+ * false にすると、Pro+のカード・比較表の列と行・Pro+の紹介セクション・Pro+のFAQ・
+ * プライバシーポリシーと利用規約のPro+の記述がすべて消え、従来の2プランのLPに戻る。
+ * 型を boolean に広げているのは、false 側の分岐も型検査の対象に残すため（リテラル型だと分岐が到達不能になる）。
+ */
+export const SHOW_PRO_PLUS: boolean = true;
+
+/**
+ * Pro+ の価格。**未確定のため null。** null の間は、LPのどこにも金額を書かず、
+ * PRO_PLUS_PRICE_NOTE の文だけを出す。App Storeの価格が確定してから数値を入れる
+ */
+export const PRO_PLUS_PRICING: { monthlyYen: number; annualYen: number } | null = null;
+
+/** Pro+ の価格が未確定の間に出す文（PRO_PLUS_PRICING が null のとき） */
+export const PRO_PLUS_PRICE_NOTE = "価格は公開時に App Store でお知らせします";
+
+/**
+ * Pro+ で使えること（アプリの初回公開で提供予定）。Pro のすべての機能に、次の2つが加わる。
+ * AI翻訳（AIテキスト翻訳・AI音声翻訳）は本番の翻訳エンジンが未接続で、初回公開で提供できるか未定のため、ここへ書かない。
+ */
+export const PRO_PLUS_FEATURES: readonly string[] = [
+  "Proのすべての機能",
+  "買い物マップ（店を地図に登録）",
+  "旅行の予定（カレンダーへ追加）",
+];
+
+/**
  * 無料版とProの比較表。
  * 本体アプリ `src/app/pro-features.tsx` の ROWS と同じ切り分け・同じ順序を保つ。
  * 「カテゴリーの保存は無料でもできる／絞り込みと分析はPro」という区別を崩さない。
@@ -86,30 +117,41 @@ export const COMPARE_ROWS: readonly {
   label: string;
   free: string;
   pro: string;
+  /** Pro+ の列。Pro+ を載せない（SHOW_PRO_PLUS = false）ときは表示しない */
+  proPlus: string;
   /** 無料版でも使えて、Proで変わらない行（表の強調を抑える） */
   same?: boolean;
+  /** Pro+ だけの行。SHOW_PRO_PLUS = false のときは行ごと出さない */
+  proPlusOnly?: boolean;
+  /** ラベルの下に小さく添える補足（無料の「買い物カレンダー」との取り違えを避けるため） */
+  sub?: string;
 }[] = [
-  { label: "カメラで円換算（OCR）", free: "○", pro: "○", same: true },
-  { label: "翻訳（リアルタイム・写真・音声）", free: "○", pro: "○", same: true },
-  { label: "カレンダー・期間ごとの分析", free: "○", pro: "○", same: true },
-  { label: "保存件数（1旅行につき）", free: `${FREE_LIMITS.savesPerTrip}件`, pro: "無制限" },
-  { label: "記録中の旅行", free: `${FREE_LIMITS.trips}件まで`, pro: "無制限" },
-  { label: "終了した旅行の再開", free: "—", pro: "○" },
-  { label: "カテゴリー保存", free: "○", pro: "○", same: true },
-  { label: "カテゴリー絞り込み", free: "—", pro: "○" },
-  { label: "カテゴリー分析", free: "—", pro: "○" },
-  { label: "CSV書き出し", free: "—", pro: "○" },
+  { label: "カメラで円換算（OCR）", free: "○", pro: "○", proPlus: "○", same: true },
+  { label: "翻訳（リアルタイム・写真・音声）", free: "○", pro: "○", proPlus: "○", same: true },
+  { label: "カレンダー・期間ごとの分析", free: "○", pro: "○", proPlus: "○", same: true },
+  { label: "保存件数（1旅行につき）", free: `${FREE_LIMITS.savesPerTrip}件`, pro: "無制限", proPlus: "無制限" },
+  { label: "記録中の旅行", free: `${FREE_LIMITS.trips}件まで`, pro: "無制限", proPlus: "無制限" },
+  { label: "終了した旅行の再開", free: "—", pro: "○", proPlus: "○" },
+  { label: "カテゴリー保存", free: "○", pro: "○", proPlus: "○", same: true },
+  { label: "カテゴリー絞り込み", free: "—", pro: "○", proPlus: "○" },
+  { label: "カテゴリー分析", free: "—", pro: "○", proPlus: "○" },
+  { label: "CSV書き出し", free: "—", pro: "○", proPlus: "○" },
+  /* Pro+ だけの2行。アプリの plan-compare.tsx の行（買い物マップ・旅行の予定）と同じ。
+     無料の「買い物カレンダー」とは別物なので、ラベルで「旅行の予定」と呼び分ける（アプリの項目名と同じ） */
+  { label: "買い物マップ", sub: "店を地図に登録", free: "—", pro: "—", proPlus: "○", proPlusOnly: true },
+  { label: "旅行の予定", sub: "カレンダーへ追加", free: "—", pro: "—", proPlus: "○", proPlusOnly: true },
 ];
 
 /**
  * 将来候補。**現時点ではProの内容ではない。**
- * LPのFree/Pro表・機能紹介・FAQの「Proでできること」からは絶対に参照しない。
- * 将来実装したらここから PRO_FEATURES へ移す。
+ * LPのFree/Pro/Pro+表・機能紹介・FAQの「Proでできること」からは絶対に参照しない。
+ * 将来実装したらここから PRO_FEATURES（または PRO_PLUS_FEATURES）へ移す。
+ * （「Pro+」は2026-12-02に、買い物マップ・旅行の予定として PRO_PLUS_FEATURES へ移した。
+ *   「クラウドAI機能」にはPro+のAI翻訳を含む。初回公開で提供できるか未定のため、LPには書かない）
  */
 export const FUTURE_CANDIDATES: readonly string[] = [
   "自動為替取得",
   "高性能クラウドOCR",
-  "Pro+",
   "PDFエクスポート",
   "クラウドAI機能",
 ];

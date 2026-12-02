@@ -1,13 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { SHOW_PRO_PLUS } from "@/lib/appSpec";
 
 export const metadata: Metadata = {
   title: {
     default: "旅レートカメラ | 値札にかざすだけで日本円がわかる海外旅行アプリ",
     template: "%s | 旅レートカメラ",
   },
-  description:
-    "海外旅行の買い物、もう暗算しない。値札にカメラをかざすだけで、自分で決めたレートの日本円がその場でわかります。リアルタイム翻訳・写真翻訳・音声入力・読み上げ・買い物カレンダー・分析・予算管理まで無料で使えます。",
+  description: `海外旅行の買い物、もう暗算しない。値札にカメラをかざすだけで、自分で決めたレートの日本円がその場でわかります。リアルタイム翻訳・写真翻訳・音声入力・読み上げ・買い物カレンダー・分析・予算管理まで無料で使えます。${
+    /* 2026-12-02：Pro+（有料）の2機能。AI翻訳・価格は書かない（appSpec.SHOW_PRO_PLUS が false のときは従来の文のまま） */
+    SHOW_PRO_PLUS ? "有料のPro+では、買い物マップ・旅行の予定も使えます。" : ""
+  }`,
   keywords: [
     "海外旅行",
     "円換算",
@@ -22,6 +25,7 @@ export const metadata: Metadata = {
     "写真翻訳",
     "予算管理",
     "買い物カレンダー",
+    ...(SHOW_PRO_PLUS ? ["買い物マップ", "旅行の予定"] : []),
   ],
   /* OGP画像は src/app/opengraph-image.tsx がコードで生成する。
      画像URLはNext.jsがデプロイ先のURLから自動で解決するため、ここには書かない

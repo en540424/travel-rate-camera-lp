@@ -106,7 +106,7 @@ export default function HeroSection() {
                 href="#screens"
                 className="inline-flex items-center justify-center rounded-2xl border-[1.5px] border-white/[0.28] px-[30px] py-5 text-[17px] font-extrabold text-white transition-colors hover:border-white/60 hover:bg-white/[0.06] lg:px-[26px] lg:py-4 lg:text-[16.5px]"
               >
-                実際の画面を見る
+                画面イメージを見る
               </a>
             </div>
 
@@ -125,10 +125,10 @@ export default function HeroSection() {
                 <OcrResultScreen />
               </PhoneFrame>
 
-              {/* モックではなく実装どおりの画面であることを明示する */}
+              {/* 端末の画面は、アプリの画面をCSS/JSXで描いた再現（実機のスクリーンショットではない）。2026-12-02：「実際のアプリ画面」は不正確なので、イメージであることを明示する */}
               <span className="inline-flex items-center gap-2.5 text-[12px] font-extrabold tracking-[0.18em] text-ink-muted">
                 <span aria-hidden className="h-px w-[26px] bg-ink-muted/50" />
-                実際のアプリ画面
+                アプリ画面のイメージ
                 <span aria-hidden className="h-px w-[26px] bg-ink-muted/50" />
               </span>
             </div>

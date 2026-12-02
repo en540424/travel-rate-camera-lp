@@ -6,7 +6,9 @@ import { TOTALS } from "@/components/mock/demoData";
 import { SectionHeading, Pill } from "@/components/ui/Section";
 
 /**
- * 実際の利用画面ギャラリー。
+ * 利用画面ギャラリー。
+ * 2026-12-02：端末の画面はCSS/JSXで描いたアプリ画面の再現（実機のスクリーンショットではない）なので、
+ * 見出し・リードは「実際の画面」ではなく「画面イメージ」と書く。
  *
  * 換算のあとに続く「翻訳 / カレンダー / 分析」を暗面の上に並べる。
  * 明るいアプリ画面を暗い地に置くと端末が浮き上がるので、ここが端末モックの見せ場になる。
@@ -130,7 +132,7 @@ export default function ScreensSection() {
         <SectionHeading
           tone="dark"
           layout="split"
-          eyebrow="実際の画面"
+          eyebrow="画面イメージ"
           title={
             <>
               換算のあとも、
@@ -138,7 +140,7 @@ export default function ScreensSection() {
               旅の記録として残る。
             </>
           }
-          lead="すべて実際のアプリ画面です。翻訳・カレンダー・分析も無料で使えます。"
+          lead="アプリ画面のイメージです。翻訳・カレンダー・分析も無料で使えます。"
         />
 
         <div className="mt-[clamp(44px,5vw,56px)] grid gap-14 md:grid-cols-3 md:gap-[clamp(32px,3.4vw,40px)] lg:mt-12 lg:gap-10">
